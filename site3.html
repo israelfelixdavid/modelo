@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Venda seu consórcio com segurança e agilidade. Pagamento à vista. Monetiza Consórcios.">
+    <title>Monetiza Consórcios | Soluções Financeiras</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. VARIÁVEIS & ENGINE
+           ========================================= */
+        :root {
+            /* Paleta "Trust & Wealth" */
+            --primary: #0f2b46;       /* Azul Navy Profundo */
+            --secondary: #c5a059;     /* Dourado Nobre */
+            --accent: #1abc9c;        /* Verde Success (detalhes) */
+            
+            /* Neutros */
+            --bg-body: #f4f7f6;
+            --bg-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-gray: #475569;
+            --border: #e2e8f0;
+            
+            /* UI */
+            --radius: 4px;
+            --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* =========================================
+           2. RESET & BASE
+           ========================================= */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-gray);
+            background-color: var(--bg-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 { 
+            font-family: 'Montserrat', sans-serif; 
+            color: var(--primary);
+            line-height: 1.2; 
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 100px 0; }
+        
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            background-color: var(--secondary);
+            color: #fff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            border-radius: var(--radius);
+            border: 2px solid var(--secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 0%; height: 100%;
+            background: #b08d45; z-index: -1; transition: 0.3s;
+        }
+        .btn:hover::before { width: 100%; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3); }
+
+        /* =========================================
+           3. HEADER
+           ========================================= */
+        .top-header { background: var(--primary); color: rgba(255,255,255,0.7); font-size: 0.85rem; padding: 10px 0; }
+        .top-flex { display: flex; justify-content: flex-end; gap: 25px; }
+        .top-flex i { color: var(--secondary); margin-right: 6px; }
+
+        header {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+            height: 90px;
+            display: flex; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: -1px; }
+        .logo span { color: var(--secondary); }
+
+        .nav-links { display: flex; gap: 35px; align-items: center; }
+        .nav-link { 
+            font-weight: 600; color: var(--text-dark); font-size: 0.95rem; position: relative;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--secondary); transition: 0.3s;
+        }
+        .nav-link:hover { color: var(--primary); }
+        .nav-link:hover::after { width: 100%; }
+        
+        .mobile-toggle { display: none; font-size: 1.5rem; color: var(--primary); cursor: pointer; }
+
+        /* =========================================
+           4. HERO (Parallax & Animation)
+           ========================================= */
+        #hero {
+            position: relative;
+            height: 700px;
+            display: flex; align-items: center;
+            overflow: hidden;
+            /* Parallax Effect via Fixed Background */
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(15, 43, 70, 0.95) 0%, rgba(15, 43, 70, 0.75) 100%);
+        }
+        .hero-grid {
+            display: grid; grid-template-columns: 1fr 450px; gap: 60px;
+            position: relative; z-index: 2; align-items: center;
+        }
+        
+        .hero-text h1 { color: #fff; font-size: 3.5rem; margin-bottom: 25px; opacity: 0; animation: fadeUp 1s forwards 0.3s; }
+        .hero-text p { color: rgba(255,255,255,0.9); font-size: 1.25rem; margin-bottom: 40px; opacity: 0; animation: fadeUp 1s forwards 0.5s; }
+        
+        .hero-form {
+            background: #fff;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            opacity: 0; animation: fadeUp 1s forwards 0.7s;
+            border-bottom: 5px solid var(--secondary);
+        }
+        
+        .form-group { margin-bottom: 20px; position: relative; }
+        .form-control {
+            width: 100%; padding: 15px; border: 1px solid #cbd5e1;
+            border-radius: 4px; font-size: 1rem; background: #f8fafc;
+            transition: 0.3s;
+        }
+        .form-control:focus { border-color: var(--primary); background: #fff; outline: none; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================
+           5. STATS COUNTER (Animated)
+           ========================================= */
+        .stats-strip { background: var(--primary); color: #fff; padding: 60px 0; margin-top: -50px; position: relative; z-index: 5; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; gap: 30px; }
+        .stat-item h3 { font-size: 3rem; color: var(--secondary); margin-bottom: 5px; font-weight: 800; }
+        .stat-item p { text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; color: rgba(255,255,255,0.8); }
+
+        /* =========================================
+           6. SERVICES / CATEGORIES
+           ========================================= */
+        .service-card {
+            background: #fff; padding: 40px 30px;
+            border: 1px solid var(--border); border-radius: var(--radius);
+            transition: var(--transition); position: relative; overflow: hidden;
+        }
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-card); border-color: transparent; }
+        .service-card::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px;
+            background: var(--secondary); transform: scaleX(0); transition: 0.4s;
+        }
+        .service-card:hover::after { transform: scaleX(1); }
+        
+        .s-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; transition: 0.4s; }
+        .service-card:hover .s-icon { color: var(--secondary); transform: scale(1.1); }
+
+        /* =========================================
+           7. NEWS (Novidade Solicitada)
+           ========================================= */
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .news-card {
+            background: #fff; border-radius: var(--radius); overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: var(--transition);
+            display: flex; flex-direction: column; height: 100%;
+        }
+        .news-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-card); }
+        
+        .news-img { height: 200px; background: #eee; overflow: hidden; position: relative; }
+        .news-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .news-card:hover .news-img img { transform: scale(1.1); }
+        
+        .news-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .news-date { font-size: 0.8rem; color: var(--secondary); font-weight: 700; margin-bottom: 10px; text-transform: uppercase; }
+        .news-content h4 { font-size: 1.2rem; margin-bottom: 15px; }
+        .news-content p { font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
+        .read-more { font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 5px; }
+        .read-more:hover { color: var(--secondary); gap: 10px; }
+
+        /* =========================================
+           8. FAQ & PROCESS
+           ========================================= */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; position: relative; display: inline-block; padding-bottom: 15px; }
+        .section-header h2::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 60px; height: 4px; background: var(--secondary);
+        }
+
+        /* FAQ Styling */
+        .faq-item {
+            background: #fff; border: 1px solid var(--border); margin-bottom: 15px;
+            border-radius: var(--radius); overflow: hidden;
+        }
+        .faq-header {
+            padding: 20px 25px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            font-weight: 700; color: var(--primary); transition: 0.3s;
+        }
+        .faq-header:hover { background: #f9f9f9; }
+        .faq-header i { transition: transform 0.3s; color: var(--secondary); }
+        .faq-header.active i { transform: rotate(180deg); }
+        .faq-body { max-height: 0; overflow: hidden; transition: 0.4s ease; padding: 0 25px; background: #fff; }
+        .faq-body p { padding: 20px 0; border-top: 1px solid #eee; margin: 0; }
+
+        /* =========================================
+           9. CONTACT & MAP (Fixed)
+           ========================================= */
+        .contact-area { background: #fff; box-shadow: var(--shadow-card); display: grid; grid-template-columns: 1fr 1.5fr; }
+        .contact-details { padding: 60px; background: var(--primary); color: #fff; display: flex; flex-direction: column; justify-content: center; }
+        
+        .c-item { display: flex; gap: 20px; margin-bottom: 30px; }
+        .c-icon { 
+            width: 50px; height: 50px; background: rgba(255,255,255,0.1); 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+            font-size: 1.2rem; color: var(--secondary); flex-shrink: 0;
+        }
+        .c-text h5 { color: rgba(255,255,255,0.7); margin-bottom: 5px; font-size: 0.9rem; }
+        .c-text p { color: #fff; font-weight: 600; font-size: 1.1rem; margin: 0; }
+
+        /* MAP FIX: Explicit height and width container */
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 500px; /* Garante que o mapa tenha altura */
+            background-color: #eee; /* Fallback color */
+        }
+        .map-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0;
+            filter: grayscale(100%); /* Estilo corporativo */
+        }
+
+        /* =========================================
+           10. THEME SWITCHER
+           ========================================= */
+        .theme-panel {
+            position: fixed; top: 150px; right: -250px; width: 250px;
+            background: #fff; padding: 20px; z-index: 9999;
+            box-shadow: -5px 5px 20px rgba(0,0,0,0.1); transition: 0.3s;
+            border-left: 4px solid var(--secondary);
+        }
+        .theme-panel.active { right: 0; }
+        .theme-btn {
+            position: absolute; left: -50px; top: 0;
+            width: 50px; height: 50px; background: var(--secondary); color: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.4rem; box-shadow: -5px 5px 20px rgba(0,0,0,0.1);
+        }
+        .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 15px; }
+        .p-dot { height: 30px; width: 30px; border-radius: 50%; cursor: pointer; border: 2px solid #eee; transition: 0.2s; }
+        .p-dot:hover { transform: scale(1.2); }
+
+        /* =========================================
+           11. FOOTER
+           ========================================= */
+        footer { background: #111; color: #888; padding: 80px 0 20px; font-size: 0.9rem; }
+        .footer-logo { font-size: 1.5rem; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; margin-bottom: 20px; display: block; }
+        .f-links li { margin-bottom: 12px; }
+        .f-links a:hover { color: var(--secondary); margin-left: 5px; }
+        .copy { border-top: 1px solid #222; margin-top: 50px; padding-top: 20px; text-align: center; }
+
+        /* Animation Classes */
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; padding-top: 40px; }
+            .hero-form { margin-top: 30px; }
+            .contact-area { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .map-wrapper { height: 400px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 90px; left: 0; width: 100%; background: #fff; flex-direction: column; padding: 20px; }
+            .nav-links.active { display: flex; }
+            .mobile-toggle { display: block; }
+            .top-header { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="theme-panel" id="themePanel">
+        <div class="theme-btn" onclick="toggleTheme()"><i class="fas fa-cog fa-spin"></i></div>
+        <h4>Personalizar</h4>
+        <p style="font-size: 0.8rem;">Escolha a cor institucional:</p>
+        <div class="palette-grid" id="paletteGrid"></div>
+    </div>
+
+    <div class="top-header">
+        <div class="container top-flex">
+            <span><i class="far fa-envelope"></i> contato@monetiza.com.br</span>
+            <span><i class="far fa-clock"></i> Seg - Sex: 09h às 18h</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="container nav-flex">
+            <a href="#" class="logo">Monetiza <span>Consórcios</span></a>
+            <div class="mobile-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero" class="nav-link">Início</a></li>
+                    <li><a href="#services" class="nav-link">Serviços</a></li>
+                    <li><a href="#process" class="nav-link">Processo</a></li>
+                    <li><a href="#news" class="nav-link">Notícias</a></li>
+                    <li><a href="#contact" class="btn">Vender Cota</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h1>Transforme seu ativo em <span style="color: var(--secondary);">liquidez imediata</span></h1>
+                    <p>Somos a maior mesa de negociação de consórcios do país. Compramos sua cota ativa, cancelada ou contemplada com pagamento à vista e segurança jurídica total.</p>
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                        <span style="color: #fff"><i class="fas fa-check-circle" style="color: var(--secondary)"></i> Sem Burocracia</span>
+                        <span style="color: #fff"><i class="fas fa-check-circle" style="color: var(--secondary)"></i> Análise em 24h</span>
+                    </div>
+                </div>
+                
+                <div class="hero-form">
+                    <h3>Simulação de Venda</h3>
+                    <form action="processa_lead.php" method="POST">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Seu Nome" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-control" id="phone" placeholder="Seu WhatsApp" required>
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control" required>
+                                <option value="" disabled selected>Tipo de Consórcio</option>
+                                <option value="imovel">Imóvel</option>
+                                <option value="veiculo">Veículo</option>
+                                <option value="pesado">Pesado/Agrícola</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Valor Pago (R$)" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">RECEBER PROPOSTA</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <div class="stats-strip">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="15">0</h3>
+                    <p>Anos de Experiência</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="12000">0</h3>
+                    <p>Clientes Atendidos</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="85">0</h3>
+                    <p>Milhões Negociados</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="100">0</h3>
+                    <p>% Satisfação</p>
+                </div>
+            </div>
+        </div>
+
+        <section id="services" class="section-padding">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Soluções em Consórcio</h2>
+                    <p>Atuamos em todas as modalidades do mercado primário e secundário.</p>
+                </div>
+                <div class="news-grid"> <div class="service-card reveal">
+                        <i class="fas fa-home s-icon"></i>
+                        <h4>Consórcio de Imóveis</h4>
+                        <p>Compra de cotas para casas, apartamentos e terrenos. Ideal para quem desistiu do sonho da casa própria ou precisa capitalizar.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <i class="fas fa-car s-icon"></i>
+                        <h4>Consórcio de Veículos</h4>
+                        <p>Liquidez para cotas de automóveis e motocicletas. Aceitamos todas as grandes administradoras do mercado nacional.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <i class="fas fa-truck-moving s-icon"></i>
+                        <h4>Consórcio de Pesados</h4>
+                        <p>Especialistas em cotas de caminhões, frotas e maquinário agrícola. Valores altos com negociação diferenciada.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="news" class="section-padding" style="background: #eef2f5;">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Notícias & Mercado</h2>
+                    <p>Fique por dentro das atualizações do setor financeiro.</p>
+                </div>
+                
+                <div class="news-grid">
+                    <article class="news-card reveal">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" alt="Finanças">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-date">20 Jan 2026</div>
+                            <h4>Mercado de Consórcios cresce 15% em 2025</h4>
+                            <p>O setor de consórcios bateu recorde de vendas no último ano, impulsionado pela alta dos juros bancários...</p>
+                            <a href="#" class="read-more">Ler Mais <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-card reveal">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80" alt="Dinheiro">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-date">18 Jan 2026</div>
+                            <h4>Vale a pena vender uma cota cancelada?</h4>
+                            <p>Entenda como funciona o cálculo de venda e por que antecipar o recebimento pode ser mais vantajoso que esperar o sorteio...</p>
+                            <a href="#" class="read-more">Ler Mais <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-card reveal">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" alt="Imóveis">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-date">15 Jan 2026</div>
+                            <h4>Selic em queda: Impacto nos Imóveis</h4>
+                            <p>Com a previsão de queda da taxa Selic, o mercado imobiliário volta a aquecer. Veja como usar sua carta de crédito...</p>
+                            <a href="#" class="read-more">Ler Mais <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Dúvidas Frequentes</h2>
+                </div>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="faq-item reveal">
+                        <div class="faq-header" onclick="toggleFaq(this)">
+                            Como é calculado o valor da minha cota? <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <p>O valor é calculado com base no montante já pago (fundo comum), deduzindo taxas administrativas e aplicando um deságio de mercado referente à antecipação do valor.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <div class="faq-header" onclick="toggleFaq(this)">
+                            Quanto tempo demora o pagamento? <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <p>Após a assinatura digital do termo de cessão e validação junto à administradora, o pagamento é realizado via TED ou PIX em até 24 horas úteis.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <div class="faq-header" onclick="toggleFaq(this)">
+                            É seguro vender minha cota? <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <p>Sim. Somos uma empresa registrada (CNPJ ativo) e todo o processo segue as normas do Banco Central para cessão de direitos de consórcio.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="contact-area reveal">
+                    <div class="contact-details">
+                        <h3 style="margin-bottom: 30px; color: #fff;">Fale Conosco</h3>
+                        
+                        <div class="c-item">
+                            <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="c-text">
+                                <h5>Localização</h5>
+                                <p>Av. Paulista, 1000 - SP</p>
+                            </div>
+                        </div>
+                        
+                        <div class="c-item">
+                            <div class="c-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div class="c-text">
+                                <h5>Telefone</h5>
+                                <p>(11) 99999-9999</p>
+                            </div>
+                        </div>
+                        
+                        <div class="c-item">
+                            <div class="c-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="c-text">
+                                <h5>E-mail</h5>
+                                <p>contato@monetiza.com.br</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 30px;">
+                            <a href="#" class="btn" style="background: transparent; color: #fff; border-color: #fff;">Chamar no WhatsApp</a>
+                        </div>
+                    </div>
+                    
+                    <div class="map-wrapper">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.197586021111!2d-46.65682268502224!3d-23.56134958468295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1620000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px;">
+                <div>
+                    <a href="#" class="footer-logo">MONETIZA</a>
+                    <p>Referência em soluções financeiras e compra de ativos no mercado secundário.</p>
+                </div>
+                <div>
+                    <h4 style="color:#fff; margin-bottom:20px;">Navegação</h4>
+                    <ul class="f-links">
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#">Quem Somos</a></li>
+                        <li><a href="#">Serviços</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color:#fff; margin-bottom:20px;">Legal</h4>
+                    <ul class="f-links">
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copy">
+                &copy; 2026 Monetiza Consórcios. CNPJ: 00.000.000/0001-00. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Theme Switcher Data (Cores Formais/Corporativas)
+        const formalPalettes = [
+            { p: "#0f2b46", s: "#c5a059" }, // Default
+            { p: "#1a237e", s: "#ffab00" }, // Royal Blue & Amber
+            { p: "#004d40", s: "#00bfa5" }, // Teal
+            { p: "#263238", s: "#cfd8dc" }, // Slate
+            { p: "#3e2723", s: "#d7ccc8" }, // Brown (Imobiliária clássica)
+            { p: "#311b92", s: "#b388ff" }, // Deep Purple
+            { p: "#880e4f", s: "#f48fb1" }, // Maroon
+            { p: "#1b5e20", s: "#a5d6a7" }, // Forest Green
+            { p: "#01579b", s: "#4fc3f7" }, // Light Blue
+            { p: "#212121", s: "#e0e0e0" }  // Monochrome
+        ];
+
+        const paletteGrid = document.getElementById('paletteGrid');
+        formalPalettes.forEach(pal => {
+            const div = document.createElement('div');
+            div.className = 'p-dot';
+            div.style.background = `linear-gradient(135deg, ${pal.p} 50%, ${pal.s} 50%)`;
+            div.onclick = () => setTheme(pal.p, pal.s);
+            paletteGrid.appendChild(div);
+        });
+
+        function setTheme(p, s) {
+            document.documentElement.style.setProperty('--primary', p);
+            document.documentElement.style.setProperty('--secondary', s);
+        }
+        function toggleTheme() { document.getElementById('themePanel').classList.toggle('active'); }
+
+        // 2. Mobile Menu
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+
+        // 3. FAQ Accordion
+        function toggleFaq(el) {
+            el.classList.toggle('active');
+            const body = el.nextElementSibling;
+            if(el.classList.contains('active')) {
+                body.style.maxHeight = body.scrollHeight + "px";
+            } else {
+                body.style.maxHeight = 0;
+            }
+        }
+
+        // 4. Scroll Animation (Reveal)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 5. Counter Animation (Novidade JS)
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 2000; // 2 segundos
+                    const step = target / (duration / 16); // 60fps
+                    
+                    let current = 0;
+                    const updateCounter = () => {
+                        current += step;
+                        if(current < target) {
+                            counter.innerText = Math.ceil(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.innerText = target + (target > 100 ? '+' : '%'); // Adiciona + ou % no final
+                        }
+                    };
+                    updateCounter();
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        counters.forEach(c => counterObserver.observe(c));
+
+        // 6. Phone Mask
+        document.getElementById('phone').addEventListener('input', (e) => {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+            e.target.value = !x[2] ? x[1] : `(${x[1]}) ${x[2]}${x[3] ? '-' + x[3] : ''}`;
+        });
+    </script>
+</body>
+</html>

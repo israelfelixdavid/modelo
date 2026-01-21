@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Venda seu consórcio ativo ou cancelado. Pagamento à vista e segurança total. Monetiza Consórcios.">
+    <title>Monetiza Consórcios | Compramos seu Consórcio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           VARIABLES & THEME ENGINE
+           ========================================= */
+        :root {
+            /* Paleta Inicial (Default: Azul Confiança) */
+            --primary-color: #0056b3;
+            --secondary-color: #28a745;
+            --accent-color: #ffc107;
+            --dark-bg: #0f172a;
+            
+            /* Neutros Fixos */
+            --light-bg: #f8f9fa;
+            --text-main: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            
+            /* UI System */
+            --border-radius: 8px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* =========================================
+           RESET & BASE STYLES
+           ========================================= */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; line-height: 1.2; font-weight: 800; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* =========================================
+           UTILITIES
+           ========================================= */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+        .highlight { color: var(--secondary-color); }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+        .btn-primary { 
+            background-color: var(--secondary-color); 
+            color: var(--white); 
+            box-shadow: 0 4px 14px 0 rgba(0,0,0,0.39);
+        }
+        .btn-primary:hover { 
+            transform: translateY(-2px); 
+            filter: brightness(1.1); 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.23);
+        }
+        .btn-outline { 
+            border: 2px solid var(--primary-color); 
+            color: var(--primary-color); 
+            background: transparent;
+        }
+        .btn-outline:hover { 
+            background-color: var(--primary-color); 
+            color: var(--white); 
+        }
+
+        /* =========================================
+           HEADER & NAV
+           ========================================= */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary-color); letter-spacing: -1px; }
+        .logo span { color: var(--secondary-color); }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { font-weight: 600; font-size: 0.95rem; }
+        .nav-links a:not(.btn):hover { color: var(--primary-color); }
+        .mobile-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-color); }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        #hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--primary-color) 100%);
+            color: var(--white);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Abstract Animated BG */
+        #hero::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 20px; letter-spacing: -2px; }
+        .hero-content p { font-size: 1.25rem; margin-bottom: 30px; opacity: 0.9; max-width: 500px; }
+        .hero-features { display: flex; gap: 20px; font-size: 0.9rem; font-weight: 600; }
+        
+        /* Hero Form */
+        .hero-form-card {
+            background: var(--white);
+            color: var(--text-main);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border-top: 5px solid var(--secondary-color);
+        }
+        .hero-form-card h3 { color: var(--primary-color); margin-bottom: 25px; font-size: 1.8rem; text-align: center; }
+        .form-group { margin-bottom: 15px; position: relative; }
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f9fafb;
+        }
+        .form-control:focus { outline: none; border-color: var(--primary-color); background-color: var(--white); }
+        select.form-control { cursor: pointer; }
+
+        /* =========================================
+           COMO FUNCIONA
+           ========================================= */
+        #how-it-works { background-color: var(--light-bg); }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; margin-top: 60px; }
+        .step-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .step-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0); transition: transform 0.4s ease; transform-origin: left;
+        }
+        .step-card:hover::before { transform: scaleX(1); }
+        .step-icon {
+            width: 80px; height: 80px; line-height: 80px;
+            background: var(--light-bg); border-radius: 50%;
+            font-size: 2rem; color: var(--primary-color);
+            margin: 0 auto 20px; transition: var(--transition);
+        }
+        .step-card:hover .step-icon { background: var(--primary-color); color: var(--white); transform: rotateY(180deg); }
+
+        /* =========================================
+           QUEM SOMOS
+           ========================================= */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-img {
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            height: 450px;
+            background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .about-img::after {
+            content: ''; position: absolute; bottom: -20px; right: -20px; width: 150px; height: 150px;
+            background: var(--secondary-color); z-index: -1; border-radius: var(--border-radius);
+            opacity: 0.2;
+        }
+
+        /* =========================================
+           CONTACT & MAP
+           ========================================= */
+        #contact { background-color: var(--dark-bg); color: var(--white); padding: 0; }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; }
+        .contact-info { padding: 80px 50px; display: flex; flex-direction: column; justify-content: center; }
+        .contact-item { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 30px; }
+        .contact-icon-box {
+            width: 50px; height: 50px; background: rgba(255,255,255,0.1);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--secondary-color); font-size: 1.2rem; flex-shrink: 0;
+        }
+        .map-container { position: relative; min-height: 500px; }
+        .map-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; filter: grayscale(100%); }
+        .map-container iframe:hover { filter: none; transition: filter 0.5s; }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer { background-color: #050a15; color: #94a3b8; padding: 60px 0 30px; font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.1); }
+        .footer-logo { font-size: 1.5rem; font-weight: 800; color: var(--white); margin-bottom: 20px; display: block; }
+        .social-links { margin-top: 20px; }
+        .social-links a { 
+            display: inline-flex; width: 40px; height: 40px; 
+            background: rgba(255,255,255,0.1); color: var(--white); 
+            border-radius: 50%; align-items: center; justify-content: center; 
+            margin: 0 5px; transition: var(--transition); 
+        }
+        .social-links a:hover { background: var(--primary-color); transform: translateY(-3px); }
+
+        /* =========================================
+           THEME SWITCHER (10 COLORS)
+           ========================================= */
+        .theme-switcher {
+            position: fixed;
+            top: 20%;
+            right: 0;
+            background: var(--white);
+            padding: 20px;
+            width: 280px;
+            border-radius: 8px 0 0 8px;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            z-index: 9998;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .theme-switcher.active { transform: translateX(0); }
+        
+        .theme-toggle-btn {
+            position: absolute;
+            left: -50px;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 8px 0 0 8px;
+            font-size: 1.2rem;
+            box-shadow: -2px 2px 5px rgba(0,0,0,0.2);
+        }
+        .theme-toggle-btn i { animation: spin 4s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .palette-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            position: relative;
+        }
+        .palette-btn:hover { transform: scale(1.2); z-index: 2; }
+        /* Tooltip simple text */
+        .switcher-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 5px; color: #333; }
+        .switcher-desc { font-size: 0.8rem; color: #666; margin-bottom: 10px; }
+
+        /* =========================================
+           FLOATING WHATSAPP
+           ========================================= */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* =========================================
+           ANIMATIONS (Scroll Reveal)
+           ========================================= */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-form-card { margin-top: 30px; }
+            .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+            .map-container { min-height: 350px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 80px; left: 0; width: 100%; background: var(--white); padding: 30px; box-shadow: var(--shadow); border-top: 1px solid #eee; }
+            .nav-links.active { display: flex; }
+            .mobile-toggle { display: block; }
+            .contact-info { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="theme-switcher" id="themeSwitcher">
+        <div class="theme-toggle-btn" onclick="toggleThemePanel()" title="Alterar cores do site">
+            <i class="fas fa-cog"></i>
+        </div>
+        <div class="switcher-title">Personalize o Site</div>
+        <div class="switcher-desc">Selecione uma das 10 combinações:</div>
+        
+        <div class="palette-grid">
+            <div class="palette-btn" style="background: linear-gradient(135deg, #0056b3 50%, #28a745 50%)" 
+                 onclick="setTheme('#0056b3', '#28a745', '#0f172a')" title="Clássico Confiança"></div>
+            
+            <div class="palette-btn" style="background: linear-gradient(135deg, #820ad1 50%, #ea1d2c 50%)" 
+                 onclick="setTheme('#820ad1', '#ea1d2c', '#2d204e')" title="Fintech Roxa"></div>
+            
+            <div class="palette-btn" style="background: linear-gradient(135deg, #f97316 50%, #1e3a8a 50%)" 
+                 onclick="setTheme('#f97316', '#1e3a8a', '#111827')" title="Laranja Moderno"></div>
+            
+            <div class="palette-btn" style="background: linear-gradient(135deg, #059669 50%, #10b981 50%)" 
+                 onclick="setTheme('#059669', '#10b981', '#064e3b')" title="Verde Negócios"></div>
+            
+            <div class="palette-btn" style="background: linear-gradient(135deg, #1e293b 50%, #ca8a04 50%)" 
+                 onclick="setTheme('#1e293b', '#ca8a04', '#0f172a')" title="Corporativo Premium"></div>
+            
+            <div class="palette-btn" style="background: linear-gradient(135deg, #dc2626 50%, #1f2937 50%)" 
+                 onclick="setTheme('#dc2626', '#1f2937', '#450a0a')" title="Vermelho Energia"></div>
+            
+            <div class="palette-btn" style="background: linear-gradient(135deg, #0891b2 50%, #06b6d4 50%)" 
+                 onclick="setTheme('#0891b2', '#06b6d4', '#164e63')" title="Tech Futuro"></div>
+            
+            <div class="palette-btn" style="background: linear-gradient(135deg, #000000 50%, #d4af37 50%)" 
+                 onclick="setTheme('#000000', '#d4af37', '#1c1c1c')" title="Luxo Exclusivo"></div>
+            
+            <div class="palette-btn" style="background: linear-gradient(135deg, #4f46e5 50%, #db2777 50%)" 
+                 onclick="setTheme('#4f46e5', '#db2777', '#312e81')" title="Startup Criativa"></div>
+            
+            <div class="palette-btn" style="background: linear-gradient(135deg, #262626 50%, #84cc16 50%)" 
+                 onclick="setTheme('#262626', '#84cc16', '#000000')" title="Alto Contraste"></div>
+        </div>
+        <div style="margin-top:15px; font-size:0.75rem; color:#888;">Clique nas cores para testar.</div>
+    </aside>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">MONETIZA <span>CONSÓRCIOS</span></a>
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#how-it-works">Como Funciona</a></li>
+                    <li><a href="#about">Quem Somos</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                    <li><a href="#hero" class="btn btn-primary">Vender Minha Cota</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <h1>Dinheiro na mão pela sua cota de consórcio.</h1>
+                    <p>Compramos sua cota ativa, cancelada ou contemplada. Avaliação justa, pagamento à vista e zero burocracia.</p>
+                    <div class="hero-features">
+                        <span><i class="fas fa-bolt highlight"></i> Rápido</span>
+                        <span><i class="fas fa-shield-alt highlight"></i> Seguro</span>
+                        <span><i class="fas fa-file-signature highlight"></i> Digital</span>
+                    </div>
+                </div>
+                
+                <div class="hero-form-card reveal">
+                    <h3>Simule sua Venda</h3>
+                    <form action="processa_lead.php" method="POST" id="leadForm">
+                        <div class="form-group">
+                            <input type="text" name="nome" class="form-control" placeholder="Nome Completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" class="form-control" placeholder="Seu E-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="telefone" class="form-control" placeholder="WhatsApp (DDD+Número)" id="phoneInput" required>
+                        </div>
+                        <div class="form-group">
+                            <select name="tipo" class="form-control" required>
+                                <option value="" disabled selected>Tipo de Cota</option>
+                                <option value="cancelada">Cota Cancelada</option>
+                                <option value="ativa">Cota Ativa (Pagando)</option>
+                                <option value="contemplada">Cota Contemplada</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="valor" class="form-control" placeholder="Valor Já Pago (R$)" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">RECEBER PROPOSTA</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="section-padding">
+            <div class="container">
+                <div class="text-center reveal">
+                    <h4 class="highlight">PASSO A PASSO</h4>
+                    <h2 style="color: var(--primary-color); margin-bottom: 10px;">Venda em 4 Etapas Simples</h2>
+                    <p style="color: var(--text-light)">Transforme seu consórcio parado em capital de giro.</p>
+                </div>
+                
+                <div class="steps-grid">
+                    <article class="step-card reveal">
+                        <div class="step-icon"><i class="fas fa-calculator"></i></div>
+                        <h4>1. Simulação</h4>
+                        <p>Preencha o formulário com os dados da sua cota para nossa análise inicial.</p>
+                    </article>
+                    <article class="step-card reveal">
+                        <div class="step-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <h4>2. Proposta</h4>
+                        <p>Enviamos uma oferta de compra formalizada. Você analisa sem compromisso.</p>
+                    </article>
+                    <article class="step-card reveal">
+                        <div class="step-icon"><i class="fas fa-file-contract"></i></div>
+                        <h4>3. Formalização</h4>
+                        <p>Aceitou? Assinamos o contrato de cessão de direitos digitalmente.</p>
+                    </article>
+                    <article class="step-card reveal">
+                        <div class="step-icon"><i class="fas fa-sack-dollar"></i></div>
+                        <h4>4. Pagamento</h4>
+                        <p>Transferência TED/PIX para sua conta assim que a cessão for confirmada.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-padding">
+            <div class="container about-grid">
+                <div class="about-img reveal"></div>
+                <div class="reveal">
+                    <h4 class="highlight">SOBRE A MONETIZA</h4>
+                    <h2 style="margin-bottom: 20px; color: var(--primary-color)">Especialistas em Ativos Financeiros</h2>
+                    <p style="margin-bottom: 20px; color: var(--text-light)">
+                        A Monetiza Consórcios nasceu para resolver um problema comum: a falta de liquidez no mercado de consórcios. Somos uma empresa independente, focada em comprar cotas de quem precisa de dinheiro imediato.
+                    </p>
+                    <ul style="margin-bottom: 30px; list-style: none;">
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check highlight"></i> Transparência total nas taxas</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check highlight"></i> Atendimento humanizado</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check highlight"></i> Suporte jurídico próprio</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Fale com um Especialista</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="contact-wrapper">
+                    <div class="contact-info reveal">
+                        <h2 style="margin-bottom: 40px; color: var(--primary-color)">Onde Estamos</h2>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h4>Endereço</h4>
+                                <p style="color: #666">Av. Paulista, 1000, Sala 404<br>Bela Vista - São Paulo/SP</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon-box"><i class="fab fa-whatsapp"></i></div>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p style="color: #666"><a href="https://wa.me/5511999999999" target="_blank"><strong>(11) 99999-9999</strong></a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h4>E-mail</h4>
+                                <p style="color: #666">contato@monetizaconsorcios.com.br</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="map-container reveal">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.197577823676!2d-46.6567223!3d-23.5630656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1683220000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <a href="#" class="footer-logo">MONETIZA CONSÓRCIOS</a>
+            <p>Copyright © 2026. Todos os direitos reservados.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5511999999999" class="whatsapp-float" target="_blank" aria-label="Atendimento via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // 1. Theme Engine Logic
+        function toggleThemePanel() {
+            document.getElementById('themeSwitcher').classList.toggle('active');
+        }
+
+        // Função para setar as variáveis CSS
+        function setTheme(primary, secondary, darkBg) {
+            const root = document.documentElement;
+            
+            // Aplica as cores nas variáveis CSS
+            root.style.setProperty('--primary-color', primary);
+            root.style.setProperty('--secondary-color', secondary);
+            root.style.setProperty('--dark-bg', darkBg);
+            
+            // Feedback visual no console (opcional)
+            console.log(`Tema alterado: P=${primary}, S=${secondary}`);
+        }
+
+        // 2. Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // 3. Mascara de Telefone (Vanilla JS)
+        const phoneInput = document.getElementById('phoneInput');
+        phoneInput.addEventListener('input', function (e) {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+            e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+        });
+
+        // 4. Scroll Reveal Animation (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

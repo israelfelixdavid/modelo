@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Monetiza Consórcios - Venda sua cota ativa, cancelada ou contemplada com pagamento à vista.">
+    <title>Monetiza Consórcios | Venda sua Cota</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Tailwind lendo variáveis CSS para permitir troca dinâmica
+                        primary: {
+                            DEFAULT: 'var(--primary)',
+                            light: 'var(--primary-light)',
+                            dark: 'var(--primary-dark)',
+                        },
+                        accent: {
+                            DEFAULT: 'var(--accent)',
+                            hover: 'var(--accent-hover)',
+                        },
+                        background: 'var(--bg-body)',
+                        surface: 'var(--bg-surface)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "radial-gradient(circle at 50% 0%, var(--accent-low-opacity) 0%, transparent 50%)",
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================
+           DEFINIÇÃO DAS VARIÁVEIS (Paleta Padrão)
+           ========================================= */
+        :root {
+            /* Padrão: Navy & Gold */
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --primary-dark: #020617;
+            
+            --accent: #fbbf24;
+            --accent-hover: #d97706;
+            --accent-low-opacity: rgba(251, 191, 36, 0.15);
+            
+            --bg-body: #f8fafc;
+            --bg-surface: #ffffff;
+        }
+
+        /* Estilos Globais */
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        
+        /* Glassmorphism Classes */
+        .glass-header {
+            background: rgba(var(--primary-rgb), 0.9); /* Fallback */
+            background: color-mix(in srgb, var(--primary), transparent 15%);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent) 0%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Painel de Cores */
+        .theme-panel {
+            position: fixed; top: 20%; right: -220px; width: 220px;
+            background: white; padding: 20px; z-index: 9999;
+            box-shadow: -5px 5px 20px rgba(0,0,0,0.15);
+            border-radius: 12px 0 0 12px; transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .theme-panel.active { right: 0; }
+        
+        .theme-trigger {
+            position: absolute; left: -50px; top: 0;
+            width: 50px; height: 50px;
+            background: var(--primary); color: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px 0 0 12px; cursor: pointer;
+            box-shadow: -5px 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .color-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+        
+        .color-btn {
+            height: 40px; border-radius: 8px; cursor: pointer;
+            border: 2px solid #e2e8f0; position: relative; overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .color-btn:hover { transform: scale(1.05); border-color: var(--primary); }
+        .color-btn::after {
+            content: ''; position: absolute; bottom: 0; right: 0;
+            width: 15px; height: 15px; background: var(--btn-accent);
+            border-radius: 4px 0 0 0;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+    </style>
+</head>
+
+<body class="bg-background text-slate-800 antialiased selection:bg-accent selection:text-primary-dark">
+
+    <div class="theme-panel" id="themePanel">
+        <div class="theme-trigger" onclick="toggleThemePanel()">
+            <i data-lucide="palette" class="w-6 h-6 animate-spin-slow"></i>
+        </div>
+        <h4 class="font-bold text-slate-800 mb-1">Personalizar</h4>
+        <p class="text-xs text-slate-500 mb-3">Escolha a cor do site:</p>
+        <div class="color-grid" id="colorGrid">
+            </div>
+    </div>
+
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between">
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent to-accent hover:from-white hover:to-accent flex items-center justify-center shadow-lg group-hover:scale-105 transition-all duration-500">
+                        <span class="text-primary font-display font-bold text-2xl">M</span>
+                    </div>
+                    <span class="font-display text-2xl font-bold text-white tracking-tight">Monetiza<span class="text-accent">.</span></span>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8 bg-primary-light/50 px-8 py-3 rounded-full border border-white/10 backdrop-blur-md">
+                    <a href="#inicio" class="text-slate-300 hover:text-accent transition-colors font-medium text-sm uppercase tracking-wide">Início</a>
+                    <a href="#como-funciona" class="text-slate-300 hover:text-accent transition-colors font-medium text-sm uppercase tracking-wide">Como Funciona</a>
+                    <a href="#servicos" class="text-slate-300 hover:text-accent transition-colors font-medium text-sm uppercase tracking-wide">O que Compramos</a>
+                    <a href="#depoimentos" class="text-slate-300 hover:text-accent transition-colors font-medium text-sm uppercase tracking-wide">Depoimentos</a>
+                </nav>
+
+                <div class="hidden lg:flex items-center gap-6">
+                    <a href="https://wa.me/5511999999999" class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span class="font-semibold text-sm">0800 123 4567</span>
+                    </a>
+                    <button onclick="document.getElementById('contato').scrollIntoView()" class="bg-accent hover:brightness-110 text-primary font-bold py-2.5 px-6 rounded-lg transition-all shadow-[0_0_15px_rgba(255,255,255,0.2)] transform hover:-translate-y-0.5">
+                        Vender Cota
+                    </button>
+                </div>
+
+                <button id="mobile-menu-btn" class="lg:hidden text-white p-2 focus:outline-none">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="fixed inset-0 bg-primary/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-300 lg:hidden flex flex-col justify-center items-center gap-8">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-white p-2">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <a href="#inicio" class="mobile-link text-2xl font-display text-white hover:text-accent">Início</a>
+            <a href="#como-funciona" class="mobile-link text-2xl font-display text-white hover:text-accent">Como Funciona</a>
+            <a href="#servicos" class="mobile-link text-2xl font-display text-white hover:text-accent">Serviços</a>
+            <a href="#contato" class="mobile-link text-2xl font-display text-white hover:text-accent">Contato</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="relative min-h-screen bg-primary pt-32 pb-20 overflow-hidden flex items-center">
+            <div class="absolute inset-0 bg-hero-pattern"></div>
+            
+            <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[100px] animate-pulse"></div>
+            <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[120px]"></div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    
+                    <div class="text-center lg:text-left" data-aos="fade-up" data-aos-duration="1000">
+                        <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 text-accent px-4 py-2 rounded-full mb-8 backdrop-blur-sm">
+                            <span class="relative flex h-3 w-3">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
+                            </span>
+                            <span class="text-sm font-semibold tracking-wide">Dinheiro na conta em até 24h</span>
+                        </div>
+                        
+                        <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                            Transforme sua cota em <br>
+                            <span class="text-gradient">liquidez real.</span>
+                        </h1>
+                        
+                        <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Compramos seu consórcio ativo, cancelado ou contemplado. Avaliação justa, processo 100% digital e a segurança que você precisa.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <button onclick="document.getElementById('contato').scrollIntoView()" class="inline-flex items-center justify-center gap-2 bg-accent hover:brightness-110 text-primary font-bold h-14 px-8 rounded-xl transition-all shadow-lg hover:shadow-accent/30 text-lg">
+                                Simular Venda
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </button>
+                            <a href="#como-funciona" class="inline-flex items-center justify-center gap-2 border border-white/20 text-white hover:bg-white/10 font-semibold h-14 px-8 rounded-xl transition-all text-lg">
+                                Entenda o Processo
+                            </a>
+                        </div>
+
+                        <div class="mt-16 grid grid-cols-3 gap-6 border-t border-white/10 pt-8">
+                            <div>
+                                <p class="text-3xl font-bold text-white font-display">R$ 50mi</p>
+                                <p class="text-sm text-slate-400 uppercase tracking-wider mt-1">Negociados</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-white font-display">5k+</p>
+                                <p class="text-sm text-slate-400 uppercase tracking-wider mt-1">Clientes</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-white font-display">100%</p>
+                                <p class="text-sm text-slate-400 uppercase tracking-wider mt-1">Seguro</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                        <div class="absolute -top-10 -right-10 w-24 h-24 bg-accent rounded-full opacity-20 blur-xl animate-float"></div>
+                        
+                        <div class="glass-card bg-white/5 backdrop-blur-md rounded-3xl p-8 border border-white/10 shadow-2xl">
+                            <div class="flex items-center justify-between mb-8">
+                                <h3 class="font-display text-2xl font-bold text-white">Simule sua Venda</h3>
+                                <div class="bg-accent/20 p-2 rounded-full">
+                                    <i data-lucide="calculator" class="w-6 h-6 text-accent"></i>
+                                </div>
+                            </div>
+
+                            <form action="processa_lead.php" method="POST" class="space-y-6">
+                                <div>
+                                    <label class="text-xs text-slate-300 font-bold uppercase tracking-wider mb-2 block">Tipo de Cota</label>
+                                    <div class="relative">
+                                        <select class="w-full bg-primary-light/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent appearance-none cursor-pointer">
+                                            <option class="text-primary" value="cancelada">🚫 Cota Cancelada</option>
+                                            <option class="text-primary" value="ativa">✅ Cota Ativa (Pagando)</option>
+                                            <option class="text-primary" value="contemplada">🏆 Cota Contemplada</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="absolute right-4 top-3.5 w-5 h-5 text-slate-400 pointer-events-none"></i>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="text-xs text-slate-300 font-bold uppercase tracking-wider mb-2 block">Valor Já Pago (R$)</label>
+                                    <div class="bg-primary-light/50 p-4 rounded-xl border border-white/10 focus-within:border-accent transition-colors flex items-center gap-3">
+                                        <span class="text-slate-400 font-bold">R$</span>
+                                        <input type="text" class="bg-transparent text-xl font-bold text-white w-full focus:outline-none" placeholder="0,00" id="valorInput">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="text-xs text-slate-300 font-bold uppercase tracking-wider mb-2 block">Seu WhatsApp</label>
+                                    <div class="bg-primary-light/50 p-4 rounded-xl border border-white/10 focus-within:border-accent transition-colors flex items-center gap-3">
+                                        <i data-lucide="phone" class="w-5 h-5 text-slate-400"></i>
+                                        <input type="tel" class="bg-transparent text-lg text-white w-full focus:outline-none" placeholder="(DDD) 99999-9999" id="phoneInput">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="w-full bg-accent hover:brightness-110 text-primary font-bold h-14 rounded-xl shadow-lg transition-all text-lg flex items-center justify-center gap-2 transform hover:scale-[1.02]">
+                                    Receber Proposta
+                                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                </button>
+                            </form>
+                            
+                            <p class="text-center text-xs text-slate-400 mt-4 flex items-center justify-center gap-1">
+                                <i data-lucide="lock" class="w-3 h-3"></i> Seus dados estão 100% seguros
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 right-0 text-background">
+                <svg viewBox="0 0 1440 100" fill="currentColor" class="w-full h-auto" preserveAspectRatio="none">
+                    <path d="M0 100L48 85C96 70 192 40 288 35C384 30 480 50 576 60C672 70 768 70 864 60C960 50 1056 30 1152 20C1248 10 1344 10 1392 10L1440 10V100H1392C1344 100 1248 100 1152 100C1056 100 960 100 864 100C768 100 672 100 576 100C480 100 384 100 288 100C192 100 96 100 48 100H0Z"></path>
+                </svg>
+            </div>
+        </section>
+
+        <section id="como-funciona" class="py-20 bg-background">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <span class="text-accent font-bold text-sm uppercase tracking-widest">Processo Simples</span>
+                    <h2 class="font-display text-4xl font-bold text-primary mt-2">Venda em 3 Etapas</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-surface rounded-2xl p-8 shadow-lg border border-slate-100 hover:border-accent hover:shadow-xl transition-all group relative" data-aos="fade-up" data-aos-delay="0">
+                        <div class="absolute -top-6 left-8 bg-primary text-white w-12 h-12 rounded-xl flex items-center justify-center font-bold text-xl shadow-lg border-4 border-surface">1</div>
+                        <div class="mt-4">
+                            <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                <i data-lucide="file-text" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-bold text-primary text-xl mb-3">Avaliação</h3>
+                            <p class="text-slate-600">Envie o extrato da sua cota. Nossa equipe analisa o valor pago e o saldo devedor junto à administradora em minutos.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-2xl p-8 shadow-lg border border-slate-100 hover:border-accent hover:shadow-xl transition-all group relative" data-aos="fade-up" data-aos-delay="100">
+                        <div class="absolute -top-6 left-8 bg-primary text-white w-12 h-12 rounded-xl flex items-center justify-center font-bold text-xl shadow-lg border-4 border-surface">2</div>
+                        <div class="mt-4">
+                            <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                <i data-lucide="check-circle" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-bold text-primary text-xl mb-3">Proposta</h3>
+                            <p class="text-slate-600">Receba uma oferta formal de compra. Transparência total sobre o deságio e o valor líquido que você vai receber.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-2xl p-8 shadow-lg border border-slate-100 hover:border-accent hover:shadow-xl transition-all group relative" data-aos="fade-up" data-aos-delay="200">
+                        <div class="absolute -top-6 left-8 bg-primary text-white w-12 h-12 rounded-xl flex items-center justify-center font-bold text-xl shadow-lg border-4 border-surface">3</div>
+                        <div class="mt-4">
+                            <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                <i data-lucide="banknote" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-bold text-primary text-xl mb-3">Pagamento</h3>
+                            <p class="text-slate-600">Após a assinatura digital do contrato de cessão (sem cartório), o pagamento é feito via TED/PIX na sua conta.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicos" class="py-20 bg-surface">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <span class="text-accent font-bold text-sm uppercase tracking-widest">Nossa Expertise</span>
+                    <h2 class="font-display text-4xl font-bold text-primary mt-2">O que compramos?</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group p-6 rounded-2xl bg-background hover:bg-primary transition-all duration-300 hover:shadow-lg border border-slate-100 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-white group-hover:bg-white/10 flex items-center justify-center mb-4 shadow-sm transition-colors">
+                            <i data-lucide="home" class="w-7 h-7 text-primary group-hover:text-accent"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-primary group-hover:text-white mb-2">Imóveis</h3>
+                        <p class="text-sm text-slate-500 group-hover:text-slate-300">Casas, apartamentos e terrenos. Cartas contempladas ou não.</p>
+                    </div>
+
+                    <div class="group p-6 rounded-2xl bg-background hover:bg-primary transition-all duration-300 hover:shadow-lg border border-slate-100 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-white group-hover:bg-white/10 flex items-center justify-center mb-4 shadow-sm transition-colors">
+                            <i data-lucide="car" class="w-7 h-7 text-primary group-hover:text-accent"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-primary group-hover:text-white mb-2">Automóveis</h3>
+                        <p class="text-sm text-slate-500 group-hover:text-slate-300">Carros leves e utilitários. Aceitamos todas as administradoras.</p>
+                    </div>
+
+                    <div class="group p-6 rounded-2xl bg-background hover:bg-primary transition-all duration-300 hover:shadow-lg border border-slate-100 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-white group-hover:bg-white/10 flex items-center justify-center mb-4 shadow-sm transition-colors">
+                            <i data-lucide="truck" class="w-7 h-7 text-primary group-hover:text-accent"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-primary group-hover:text-white mb-2">Pesados</h3>
+                        <p class="text-sm text-slate-500 group-hover:text-slate-300">Caminhões, ônibus e tratores. Ideal para frotas.</p>
+                    </div>
+
+                    <div class="group p-6 rounded-2xl bg-background hover:bg-primary transition-all duration-300 hover:shadow-lg border border-slate-100 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-white group-hover:bg-white/10 flex items-center justify-center mb-4 shadow-sm transition-colors">
+                            <i data-lucide="wrench" class="w-7 h-7 text-primary group-hover:text-accent"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-primary group-hover:text-white mb-2">Serviços</h3>
+                        <p class="text-sm text-slate-500 group-hover:text-slate-300">Reformas, festas e cirurgias. Avaliamos caso a caso.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="py-20 bg-background">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <span class="text-accent font-bold text-sm uppercase tracking-widest">Fale Conosco</span>
+                    <h2 class="font-display text-4xl font-bold text-primary mt-2">Vamos fazer negócio?</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="space-y-4" data-aos="fade-right">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary shrink-0">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary mb-1">Escritório</h4>
+                                <p class="text-slate-500 text-sm">Av. Paulista, 1000 - SP</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary shrink-0">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary mb-1">Canais</h4>
+                                <p class="text-slate-500 text-sm">(11) 99999-9999<br>contato@monetiza.com.br</p>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200 h-64 mt-6 relative z-0">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1456932822986!2d-46.65496192466967!3d-23.563210278805938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001310-100!5e0!3m2!1spt-BR!2sbr!4v1705500000000!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0; filter: grayscale(100%);" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 bg-white rounded-3xl p-8 shadow-lg border border-slate-100" data-aos="fade-left">
+                        <form class="space-y-6" action="processa_lead.php" method="POST">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">Nome Completo</label>
+                                    <input type="text" class="w-full h-12 px-4 rounded-lg bg-slate-50 border border-slate-200 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all" placeholder="Seu nome" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">E-mail</label>
+                                    <input type="email" class="w-full h-12 px-4 rounded-lg bg-slate-50 border border-slate-200 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all" placeholder="seu@email.com" required>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">Telefone</label>
+                                    <input type="tel" id="contact-phone" class="w-full h-12 px-4 rounded-lg bg-slate-50 border border-slate-200 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all" placeholder="(DDD) 99999-9999" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">Interesse</label>
+                                    <select class="w-full h-12 px-4 rounded-lg bg-slate-50 border border-slate-200 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all">
+                                        <option value="venda">Vender cota</option>
+                                        <option value="duvida">Dúvidas gerais</option>
+                                        <option value="parceria">Parceria</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Mensagem</label>
+                                <textarea class="w-full h-32 p-4 rounded-lg bg-slate-50 border border-slate-200 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all resize-none" placeholder="Detalhes da sua cota (Banco, valor pago, etc)..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-primary hover:bg-primary-light text-white font-bold h-14 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 transform hover:scale-[1.01]">
+                                <i data-lucide="send" class="w-5 h-5"></i> Enviar Solicitação
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-primary-dark text-white pt-20 pb-10 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-accent flex items-center justify-center">
+                            <span class="text-primary font-display font-bold text-xl">M</span>
+                        </div>
+                        <span class="font-display text-2xl font-bold">Monetiza</span>
+                    </div>
+                    <p class="text-slate-400 max-w-sm leading-relaxed mb-6">
+                        Soluções financeiras inteligentes para consorciados. Transformamos ativos ilíquidos em capital imediato com segurança e transparência.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 font-display">Serviços</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li><a href="#" class="hover:text-accent transition-colors">Vender Consórcio</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Avaliação de Ativos</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Consultoria</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6 font-display">Legal</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li><a href="#" class="hover:text-accent transition-colors">Termos de Uso</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Política de Privacidade</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+                <p>© 2026 Monetiza Consórcios. Todos os direitos reservados.</p>
+                <p>CNPJ: 00.000.000/0001-00</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Init Animations
+        AOS.init({ once: true, offset: 80, duration: 800 });
+
+        // Sticky Header Effect
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('glass-header', 'shadow-lg', 'py-2');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('glass-header', 'shadow-lg', 'py-2');
+                header.classList.add('py-4');
+            }
+        });
+
+        // Theme Switcher Logic (10 Palettes)
+        const palettes = [
+            { name: "Navy Gold",   p: "#0f172a", pl: "#1e293b", pd: "#020617", a: "#fbbf24", ah: "#d97706" }, // Default
+            { name: "Emerald",     p: "#064e3b", pl: "#065f46", pd: "#022c22", a: "#34d399", ah: "#10b981" },
+            { name: "Royal Blue",  p: "#1e3a8a", pl: "#1e40af", pd: "#172554", a: "#60a5fa", ah: "#3b82f6" },
+            { name: "Crimson",     p: "#7f1d1d", pl: "#991b1b", pd: "#450a0a", a: "#f87171", ah: "#ef4444" },
+            { name: "Purple",      p: "#581c87", pl: "#6b21a8", pd: "#3b0764", a: "#c084fc", ah: "#a855f7" },
+            { name: "Teal",        p: "#134e4a", pl: "#115e59", pd: "#042f2e", a: "#2dd4bf", ah: "#14b8a6" },
+            { name: "Slate",       p: "#334155", pl: "#475569", pd: "#0f172a", a: "#94a3b8", ah: "#64748b" },
+            { name: "Luxury B&W",  p: "#000000", pl: "#171717", pd: "#000000", a: "#ffffff", ah: "#d4d4d4" },
+            { name: "Indigo",      p: "#312e81", pl: "#3730a3", pd: "#1e1b4b", a: "#818cf8", ah: "#6366f1" },
+            { name: "Burnt Orange",p: "#7c2d12", pl: "#9a3412", pd: "#431407", a: "#fb923c", ah: "#f97316" }
+        ];
+
+        const colorGrid = document.getElementById('colorGrid');
+        
+        palettes.forEach(pal => {
+            const btn = document.createElement('div');
+            btn.className = 'color-btn';
+            btn.style.background = `linear-gradient(135deg, ${pal.p} 50%, ${pal.a} 50%)`;
+            btn.style.setProperty('--btn-accent', pal.a);
+            btn.title = pal.name;
+            btn.onclick = () => {
+                const r = document.documentElement.style;
+                r.setProperty('--primary', pal.p);
+                r.setProperty('--primary-light', pal.pl);
+                r.setProperty('--primary-dark', pal.pd);
+                r.setProperty('--accent', pal.a);
+                r.setProperty('--accent-hover', pal.ah);
+                r.setProperty('--accent-low-opacity', pal.a + '20'); // 20 = hex opacity
+            };
+            colorGrid.appendChild(btn);
+        });
+
+        function toggleThemePanel() {
+            document.getElementById('themePanel').classList.toggle('active');
+        }
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const toggleMenu = () => mobileMenu.classList.toggle('translate-x-full');
+        
+        menuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', toggleMenu));
+
+        // Phone Mask
+        const maskPhone = (e) => {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+            e.target.value = !x[2] ? x[1] : `(${x[1]}) ${x[2]}${x[3] ? '-' + x[3] : ''}`;
+        }
+        document.getElementById('phoneInput')?.addEventListener('input', maskPhone);
+        document.getElementById('contact-phone')?.addEventListener('input', maskPhone);
+    </script>
+</body>
+</html>

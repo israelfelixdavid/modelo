@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consultoria especializada em compra de consórcios. Avaliação justa e pagamento à vista.">
+    <title>Monetiza Consórcios | Consultoria Financeira Premium</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. ENGINE VISUAL (Boutique Style)
+           ========================================= */
+        :root {
+            /* Paleta Default: "Black Gold" (Luxo e Seriedade) */
+            --primary: #111111;       /* Preto Profundo */
+            --secondary: #c0a062;     /* Dourado Metálico */
+            --light-gold: #f3e9d2;    /* Fundo Dourado Claro */
+            
+            /* Estrutura */
+            --bg-body: #ffffff;
+            --bg-offset: #f9f9f9;
+            --text-main: #555555;
+            --text-head: #222222;
+            
+            /* UI */
+            --radius: 0px;            /* Zero Radius = Sofisticação */
+            --shadow: 0 15px 40px -10px rgba(0,0,0,0.08);
+            --transition: all 0.4s ease;
+        }
+footer {
+    margin-top: 1%;
+}
+        /* =========================================
+           2. RESET & TYPOGRAPHY
+           ========================================= */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 { 
+            font-family: 'Merriweather', serif; 
+            color: var(--text-head);
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        img { max-width: 100%; display: block; height: auto; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+        
+        /* Botões "Editorial" */
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            background-color: var(--primary);
+            color: #fff;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            border: 1px solid var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn:hover {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .btn-gold {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+        .btn-gold:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* =========================================
+           3. HEADER (Transparent to Solid)
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: 0.4s;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.8); /* Fundo escuro inicial para leitura */
+        }
+        header.scrolled {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        header.scrolled .nav-link { color: var(--primary); }
+        header.scrolled .logo { color: var(--primary); }
+        header.scrolled .mobile-btn { color: var(--primary); }
+
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { 
+            font-family: 'Merriweather', serif; 
+            font-size: 1.5rem; 
+            font-weight: 900; 
+            color: #fff; 
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .logo span { color: var(--secondary); font-style: italic; }
+
+        .nav-menu { display: flex; gap: 40px; align-items: center; }
+        .nav-link { 
+            color: #fff; font-size: 0.85rem; font-weight: 600; 
+            text-transform: uppercase; letter-spacing: 1px; position: relative; 
+        }
+        .nav-link::before {
+            content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 2px; background: var(--secondary); transition: 0.3s;
+        }
+        .nav-link:hover::before { width: 30px; }
+        
+        .mobile-btn { display: none; font-size: 1.5rem; color: #fff; cursor: pointer; }
+
+        /* =========================================
+           4. HERO (Centered Editorial)
+           ========================================= */
+        #hero {
+            height: 90vh;
+            min-height: 600px;
+            /* Imagem Fixa e Confiável */
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+        .hero-content { max-width: 800px; position: relative; z-index: 2; padding: 0 20px; }
+        .hero-pre { 
+            font-family: 'Source Sans Pro', sans-serif; 
+            color: var(--secondary); 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .hero-title { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 30px; color: #fff; }
+        .hero-desc { font-size: 1.2rem; color: rgba(255,255,255,0.9); margin-bottom: 40px; }
+
+        /* Floating Cards Overlap */
+        .features-overlap {
+            margin-top: -80px;
+            position: relative;
+            z-index: 5;
+            padding-bottom: 80px;
+        }
+        .overlap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; background: #fff; box-shadow: var(--shadow); }
+        .overlap-card {
+            padding: 50px 40px;
+            border-right: 1px solid #eee;
+            transition: var(--transition);
+            position: relative;
+            top: 0;
+        }
+        .overlap-card:hover { top: -10px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.1); z-index: 2; }
+        .overlap-card:last-child { border-right: none; }
+        
+        .o-icon { font-size: 2.5rem; color: var(--secondary); margin-bottom: 25px; }
+        .o-title { font-size: 1.2rem; margin-bottom: 15px; }
+        .o-text { font-size: 0.95rem; color: #666; margin-bottom: 20px; }
+        .o-link { color: var(--primary); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* =========================================
+           5. ABOUT (Assimetrico)
+           ========================================= */
+        .about-wrapper { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
+        .about-img-box { position: relative; }
+        .about-img { width: 100%; border-radius: 4px; box-shadow: var(--shadow); }
+        .about-badge {
+            position: absolute; bottom: -30px; right: -30px;
+            background: var(--secondary); color: #fff;
+            padding: 30px; text-align: center;
+            min-width: 180px;
+            box-shadow: var(--shadow);
+        }
+        .about-badge h3 { font-size: 2.5rem; margin: 0; color: #fff; }
+        .about-badge span { text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+
+        .about-text h4 { color: var(--secondary); font-family: 'Source Sans Pro', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 10px; }
+        .about-text h2 { font-size: 2.5rem; margin-bottom: 30px; }
+        .about-text p { margin-bottom: 20px; color: #666; }
+        
+        .check-list li { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; font-weight: 600; color: var(--primary); }
+        .check-list i { color: var(--secondary); }
+
+        /* =========================================
+           6. SERVICES (Tabs Style)
+           ========================================= */
+        #services { background-color: var(--bg-offset); }
+        .service-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+        
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-item {
+            background: #fff;
+            padding: 40px;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .service-item:hover { border-color: var(--secondary); transform: translateY(-5px); }
+        .s-icon { width: 60px; height: 60px; background: var(--bg-offset); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--primary); margin-bottom: 30px; border-radius: 50%; transition: 0.3s; }
+        .service-item:hover .s-icon { background: var(--secondary); color: #fff; }
+
+        /* =========================================
+           7. TIMELINE (Visual Clean)
+           ========================================= */
+        .timeline-wrapper { position: relative; margin-top: 50px; }
+        .timeline-line {
+            position: absolute; top: 25px; left: 0; width: 100%; height: 2px; background: #ddd; z-index: 0;
+        }
+        .timeline-steps {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; z-index: 1;
+        }
+        .t-step { text-align: center; background: #fff; padding: 0 10px; }
+        .t-dot {
+            width: 50px; height: 50px; margin: 0 auto 20px;
+            background: #fff; border: 2px solid var(--secondary);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: var(--secondary); font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        .t-step:hover .t-dot { background: var(--secondary); color: #fff; }
+        .t-step h4 { font-size: 1.1rem; margin-bottom: 10px; }
+        .t-step p { font-size: 0.9rem; color: #777; }
+
+        /* =========================================
+           8. TESTIMONIALS (Carousel Style)
+           ========================================= */
+        #testimonials { background: var(--primary); color: #fff; padding-bottom: 80px; }
+        .testi-header { text-align: center; margin-bottom: 50px; }
+        .testi-header h2 { color: #fff; }
+        
+        .testi-track {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;
+        }
+        .testi-card {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+        }
+        .testi-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-5px); }
+        .testi-card i { font-size: 2rem; color: var(--secondary); margin-bottom: 20px; opacity: 0.5; }
+        .testi-text { font-family: 'Merriweather', serif; font-style: italic; font-size: 1rem; margin-bottom: 20px; color: rgba(255,255,255,0.9); }
+        .testi-author h5 { margin: 0; color: var(--secondary); font-size: 1rem; }
+        .testi-author span { font-size: 0.8rem; color: #888; }
+
+        /* =========================================
+           9. NEWS (Grid Imagens Corrigidas)
+           ========================================= */
+        .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .news-item { background: #fff; border: 1px solid #eee; transition: 0.3s; }
+        .news-item:hover { box-shadow: var(--shadow); }
+        .news-thumb { height: 220px; background: #ccc; position: relative; overflow: hidden; }
+        .news-thumb img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .news-item:hover .news-thumb img { transform: scale(1.1); }
+        .news-body { padding: 30px; }
+        .news-meta { font-size: 0.75rem; color: var(--secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; }
+        .news-body h4 { font-size: 1.2rem; margin-bottom: 15px; }
+        .btn-link { color: var(--primary); font-weight: 700; font-size: 0.85rem; border-bottom: 1px solid var(--primary); padding-bottom: 2px; }
+
+        /* =========================================
+           10. CONTACT (Map Layout Fix)
+           ========================================= */
+        #contact { background: var(--bg-offset); padding-bottom: 0; }
+        
+        /* Grid Layout Robusto para o Mapa */
+        .contact-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 650px; /* Altura mínima garantida */
+            background: #fff;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-form-col {
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .map-col {
+            position: relative;
+            width: 100%;
+            /* Em Grid, height: 100% funciona automaticamente se não definirmos altura fixa */
+            background-color: #e0e0e0;
+        }
+        
+        .map-col iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(100%);
+        }
+
+        .form-float { margin-bottom: 25px; position: relative; }
+        .form-float input, .form-float select {
+            width: 100%; padding: 15px 0; border: none; border-bottom: 1px solid #ccc;
+            background: transparent; font-family: 'Source Sans Pro', sans-serif; font-size: 1rem;
+            color: var(--text-main);
+        }
+        .form-float input:focus, .form-float select:focus { outline: none; border-bottom-color: var(--primary); }
+        .form-float label {
+            position: absolute; top: 15px; left: 0; color: #999; pointer-events: none; transition: 0.3s;
+        }
+        /* Efeito Float Label */
+        .form-float input:focus ~ label, 
+        .form-float input:valid ~ label,
+        .form-float select:focus ~ label,
+        .form-float select:valid ~ label {
+            top: -10px; font-size: 0.75rem; color: var(--secondary);
+        }
+
+        /* =========================================
+           11. FOOTER
+           ========================================= */
+        footer { background: #111; color: #666; padding: 80px 0 30px; font-size: 0.9rem; }
+        .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 60px; border-bottom: 1px solid #222; }
+        .f-brand h2 { color: #fff; margin-bottom: 20px; }
+        .f-col h4 { color: #fff; margin-bottom: 25px; font-size: 1rem; letter-spacing: 1px; }
+        .f-col ul li { margin-bottom: 15px; }
+        .f-col ul li a:hover { color: var(--secondary); }
+        
+        .newsletter-form { display: flex; margin-top: 20px; }
+        .newsletter-form input { background: #222; border: none; padding: 10px; color: #fff; width: 100%; }
+        .newsletter-form button { background: var(--secondary); border: none; color: #fff; width: 40px; cursor: pointer; }
+
+        /* =========================================
+           12. THEME SWITCHER
+           ========================================= */
+        .style-switcher {
+            position: fixed; top: 20%; right: -250px; width: 250px; background: #fff;
+            padding: 20px; box-shadow: -5px 0 20px rgba(0,0,0,0.1); z-index: 9999;
+            transition: 0.3s; border-left: 3px solid var(--secondary);
+        }
+        .style-switcher.active { right: 0; }
+        .switcher-toggle {
+            position: absolute; left: -40px; top: 0; width: 40px; height: 40px;
+            background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+        .colors-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 15px; }
+        .color-btn { height: 30px; border-radius: 2px; cursor: pointer; transition: 0.2s; }
+        .color-btn:hover { transform: scale(1.1); }
+
+        /* Animation & Responsive */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: 0.8s; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .overlap-grid { grid-template-columns: 1fr; }
+            .overlap-card { border-right: none; border-bottom: 1px solid #eee; padding: 30px; }
+            .about-wrapper { grid-template-columns: 1fr; }
+            .about-badge { position: relative; bottom: auto; right: auto; margin-top: -50px; width: 100%; }
+            .timeline-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .timeline-line { display: none; }
+            /* Mobile Contact Fix */
+            .contact-split { grid-template-columns: 1fr; min-height: auto; }
+            .map-col { min-height: 400px; }
+            .news-grid { grid-template-columns: 1fr; }
+            .footer-top { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-menu { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #1a1a1a; flex-direction: column; padding: 30px; }
+            .nav-menu.active { display: flex; }
+            .mobile-btn { display: block; }
+            header.scrolled .nav-menu { background: #fff; }
+            header:not(.scrolled) .nav-menu a { color: #fff; }
+            .hero-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="style-switcher" id="styleSwitcher">
+        <div class="switcher-toggle" onclick="toggleSwitcher()"><i class="fas fa-sliders-h"></i></div>
+        <h5>Estilo Visual</h5>
+        <p style="font-size: 0.8rem; color: #777;">Defina a identidade:</p>
+        <div class="colors-grid" id="colorsGrid"></div>
+    </div>
+
+    <header id="mainHeader">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">Monetiza <span>Consórcios</span></a>
+            <div class="mobile-btn" onclick="toggleNav()"><i class="fas fa-bars"></i></div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#hero" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">Sobre</a></li>
+                    <li><a href="#services" class="nav-link">Serviços</a></li>
+                    <li><a href="#testimonials" class="nav-link">Depoimentos</a></li>
+                    <li><a href="#news" class="nav-link">Blog</a></li>
+                    <li><a href="#contact" class="btn btn-gold">Fale Conosco</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content fade-in">
+                <span class="hero-pre">Consultoria em Ativos Financeiros</span>
+                <h1 class="hero-title">Liquidez e Segurança<br>para o seu Patrimônio.</h1>
+                <p class="hero-desc">Especialistas na aquisição de cotas de consórcio no mercado secundário.<br>Avaliação precisa e pagamento à vista.</p>
+                <a href="#contact" class="btn btn-gold">VENDER MINHA COTA</a>
+                <a href="#about" class="btn" style="background:transparent; border:1px solid #fff; margin-left: 15px;">SAIBA MAIS</a>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="features-overlap fade-in">
+                <div class="overlap-grid">
+                    <div class="overlap-card">
+                        <i class="fas fa-shield-alt o-icon"></i>
+                        <h3 class="o-title">Compliance Total</h3>
+                        <p class="o-text">Seguimos rigorosamente todas as normas do Banco Central para cessão de direitos, garantindo segurança jurídica.</p>
+                        <a href="#" class="o-link">Ler Regulamento <i class="fas fa-angle-right"></i></a>
+                    </div>
+                    <div class="overlap-card">
+                        <i class="fas fa-chart-line o-icon"></i>
+                        <h3 class="o-title">Melhor Avaliação</h3>
+                        <p class="o-text">Utilizamos algoritmos de mercado para oferecer o menor deságio possível na compra da sua cota.</p>
+                        <a href="#" class="o-link">Simular Valor <i class="fas fa-angle-right"></i></a>
+                    </div>
+                    <div class="overlap-card">
+                        <i class="fas fa-bolt o-icon"></i>
+                        <h3 class="o-title">Agilidade Extrema</h3>
+                        <p class="o-text">Processo desburocratizado. Da análise inicial ao pagamento em conta, resolvemos em tempo recorde.</p>
+                        <a href="#" class="o-link">Ver Prazos <i class="fas fa-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="about" class="section-padding">
+            <div class="container about-wrapper">
+                <div class="about-img-box fade-in">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Reunião de negócios" class="about-img">
+                    <div class="about-badge">
+                        <h3>15</h3>
+                        <span>Anos de Experiência</span>
+                    </div>
+                </div>
+                <div class="about-text fade-in">
+                    <h4>Nossa História</h4>
+                    <h2>Transformando ativos parados em capital de giro.</h2>
+                    <p>A Monetiza Consórcios nasceu da necessidade de oferecer uma saída digna e rentável para consorciados que mudaram seus planos. Não somos apenas compradores; somos consultores que entendem o valor do seu investimento.</p>
+                    <ul class="check-list">
+                        <li><i class="fas fa-check"></i> Transparência em todas as taxas</li>
+                        <li><i class="fas fa-check"></i> Atendimento personalizado por especialistas</li>
+                        <li><i class="fas fa-check"></i> Parceria com as maiores administradoras</li>
+                    </ul>
+                    <a href="#contact" class="btn" style="margin-top: 20px;">FALAR COM CONSULTOR</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section-padding">
+            <div class="container">
+                <div class="service-header fade-in">
+                    <h2>O Que Negociamos</h2>
+                    <p>Atuamos com abrangência nacional na compra de cotas de diversos segmentos.</p>
+                </div>
+                
+                <div class="service-grid">
+                    <div class="service-item fade-in">
+                        <div class="s-icon"><i class="fas fa-home"></i></div>
+                        <h3>Imobiliário</h3>
+                        <p>Cotas para aquisição de imóveis residenciais, comerciais ou terrenos. Aceitamos cartas contempladas ou em andamento.</p>
+                    </div>
+                    <div class="service-item fade-in">
+                        <div class="s-icon"><i class="fas fa-car"></i></div>
+                        <h3>Veículos Leves</h3>
+                        <p>Soluções para quem possui consórcio de automóveis e motos. Transforme sua carta de crédito em dinheiro vivo.</p>
+                    </div>
+                    <div class="service-item fade-in">
+                        <div class="s-icon"><i class="fas fa-truck"></i></div>
+                        <h3>Frota & Pesados</h3>
+                        <p>Especialização em cotas de alto valor para caminhões, ônibus e maquinário agrícola. Atendimento a PJ.</p>
+                    </div>
+                    <div class="service-item fade-in">
+                        <div class="s-icon"><i class="fas fa-tools"></i></div>
+                        <h3>Serviços</h3>
+                        <p>Cotas destinadas a reformas, cirurgias, viagens e festas. Avaliamos mesmo com parcelas em atraso.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container text-center">
+                <h2>Como Funciona</h2>
+                <div class="timeline-wrapper fade-in">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-steps">
+                        <div class="t-step">
+                            <div class="t-dot">1</div>
+                            <h4>Cadastro</h4>
+                            <p>Preencha o formulário com os dados básicos.</p>
+                        </div>
+                        <div class="t-step">
+                            <div class="t-dot">2</div>
+                            <h4>Análise</h4>
+                            <p>Nossa equipe avalia o extrato da cota.</p>
+                        </div>
+                        <div class="t-step">
+                            <div class="t-dot">3</div>
+                            <h4>Proposta</h4>
+                            <p>Você recebe uma oferta firme de compra.</p>
+                        </div>
+                        <div class="t-step">
+                            <div class="t-dot">4</div>
+                            <h4>Pagamento</h4>
+                            <p>Assinou, recebeu. Simples assim.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section-padding">
+            <div class="container">
+                <div class="testi-header">
+                    <h2>O que dizem nossos clientes</h2>
+                </div>
+                <div class="testi-track fade-in">
+                    <div class="testi-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="testi-text">"Processo extremamente profissional. Eu tinha uma cota parada há 3 anos e consegui vender por um valor muito justo. O dinheiro caiu na conta no mesmo dia da assinatura."</p>
+                        <div class="testi-author">
+                            <h5>Roberto Almeida</h5>
+                            <span>Empresário - São Paulo/SP</span>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="testi-text">"Estava receosa em vender minha cota pela internet, mas a equipe da Monetiza me passou total segurança. Explicaram cada detalhe do contrato. Recomendo."</p>
+                        <div class="testi-author">
+                            <h5>Mariana Costa</h5>
+                            <span>Médica - Rio de Janeiro/RJ</span>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="testi-text">"A agilidade me surpreendeu. Precisava de capital de giro para minha empresa e a venda do consórcio contemplado foi a solução ideal. Atendimento nota 10."</p>
+                        <div class="testi-author">
+                            <h5>Carlos Eduardo</h5>
+                            <span>Engenheiro - Curitiba/PR</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="news" class="section-padding">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 60px;">
+                    <h2>Insights de Mercado</h2>
+                </div>
+                <div class="news-grid">
+                    <article class="news-item fade-in">
+                        <div class="news-thumb">
+                            <img src="https://tse2.mm.bing.net/th/id/OIP.y3ItdS3oHPYNllj2v0W35QHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Gráficos Financeiros">
+                        </div>
+                        <div class="news-body">
+                            <span class="news-meta">Finanças • 20 Jan</span>
+                            <h4>Por que vender sua cota pode ser melhor que esperar?</h4>
+                            <p>Análise financeira sobre o custo de oportunidade de manter um consórcio parado.</p>
+                            <a href="#" class="btn-link">Ler Artigo</a>
+                        </div>
+                    </article>
+                    <article class="news-item fade-in">
+                        <div class="news-thumb">
+                            <img src="data:image/webp;base64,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" alt="Mercado em alta">
+                        </div>
+                        <div class="news-body">
+                            <span class="news-meta">Mercado • 15 Jan</span>
+                            <h4>O crescimento do mercado secundário de consórcios</h4>
+                            <p>Entenda como esse setor movimentou bilhões no último ano no Brasil.</p>
+                            <a href="#" class="btn-link">Ler Artigo</a>
+                        </div>
+                    </article>
+                    <article class="news-item fade-in">
+                        <div class="news-thumb">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Consultoria">
+                        </div>
+                        <div class="news-body">
+                            <span class="news-meta">Dicas • 10 Jan</span>
+                            <h4>Como valorizar sua carta de crédito na hora da venda</h4>
+                            <p>Dicas essenciais para conseguir a melhor proposta pela sua cota.</p>
+                            <a href="#" class="btn-link">Ler Artigo</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="contact-split fade-in">
+                    <div class="contact-form-col">
+                        <h4 style="color:var(--secondary); text-transform:uppercase; letter-spacing:2px; font-size:0.9rem;">Contato</h4>
+                        <h2>Vamos fazer negócio?</h2>
+                        <p style="margin-bottom:30px;">Preencha o formulário abaixo e receba o contato de um de nossos especialistas.</p>
+                        
+                        <form action="processa.php" method="POST">
+                            <div class="form-float">
+                                <input type="text" required>
+                                <label>Nome Completo</label>
+                            </div>
+                            <div class="form-float">
+                                <input type="email" required>
+                                <label>E-mail</label>
+                            </div>
+                            <div class="form-float">
+                                <input type="tel" required id="phone">
+                                <label>Telefone</label>
+                            </div>
+                            <div class="form-float">
+                                <select required style="color: #666">
+                                    <option value=""></option>
+                                    <option value="venda">Quero Vender</option>
+                                    <option value="duvida">Tenho Dúvidas</option>
+                                </select>
+                                <label>Assunto</label>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">ENVIAR MENSAGEM</button>
+                        </form>
+                    </div>
+                    <div class="map-col">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975778274636!2d-46.65866692383177!3d-23.56134956159141!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1705950000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="f-brand">
+                    <a href="#" class="logo">Monetiza <span>Consórcios</span></a>
+                    <p style="margin-top: 20px;">A sua parceira definitiva na gestão e liquidez de ativos consorciais.</p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="f-col">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Carreiras</a></li>
+                        <li><a href="#">Imprensa</a></li>
+                    </ul>
+                </div>
+                <div class="f-col">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                    </ul>
+                </div>
+                <div class="f-col">
+                    <h4>Newsletter</h4>
+                    <p style="font-size: 0.8rem;">Receba novidades do mercado.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Seu e-mail">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="text-center" style="padding-top: 30px; font-size: 0.8rem;">
+                © 2026 Monetiza Consórcios. Todos os direitos reservados. CNPJ: 00.000.000/0001-00.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Theme Switcher Data
+        const themes = [
+            { p: "#111111", s: "#c0a062" }, // Black Gold (Default)
+            { p: "#0f2b46", s: "#b1d4e0" }, // Deep Navy
+            { p: "#2c3e50", s: "#e74c3c" }, // Slate Red
+            { p: "#145da0", s: "#0c2d48" }, // Classic Blue
+            { p: "#1b262c", s: "#bbe1fa" }, // Modern Dark
+            { p: "#2f4f4f", s: "#f4a261" }, // Dark Slate Orange
+            { p: "#3d0000", s: "#950740" }, // Deep Red
+            { p: "#004d40", s: "#a7ffeb" }, // Teal
+            { p: "#374785", s: "#a8d0e6" }, // Indigo
+            { p: "#222831", s: "#00adb5" }  // Tech Dark
+        ];
+
+        const grid = document.getElementById('colorsGrid');
+        themes.forEach(t => {
+            const btn = document.createElement('div');
+            btn.className = 'color-btn';
+            btn.style.background = `linear-gradient(45deg, ${t.p} 50%, ${t.s} 50%)`;
+            btn.onclick = () => {
+                document.documentElement.style.setProperty('--primary', t.p);
+                document.documentElement.style.setProperty('--secondary', t.s);
+            };
+            grid.appendChild(btn);
+        });
+
+        function toggleSwitcher() { document.getElementById('styleSwitcher').classList.toggle('active'); }
+
+        // 2. Scroll Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if(window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // 3. Mobile Nav
+        function toggleNav() {
+            const menu = document.getElementById('navMenu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+            if(menu.style.display === 'flex') {
+                menu.style.flexDirection = 'column';
+                menu.style.position = 'absolute';
+                menu.style.top = '100%';
+                menu.style.left = '0';
+                menu.style.width = '100%';
+                menu.style.background = '#111';
+                menu.style.padding = '20px';
+            }
+        }
+
+        // 4. Scroll Reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // 5. Phone Mask
+        document.getElementById('phone').addEventListener('input', (e) => {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+            e.target.value = !x[2] ? x[1] : `(${x[1]}) ${x[2]}${x[3] ? '-' + x[3] : ''}`;
+        });
+    </script>
+</body>
+</html>

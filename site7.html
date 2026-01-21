@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Monetiza Consórcios - Venda seu ativo com segurança.">
+    <title>Monetiza | Inteligência Clean</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. VARIÁVEIS (Engine Visual Clean)
+           ========================================= */
+        :root {
+            /* Paleta Clean (Azul Tech & Laranja Vivo) */
+            --primary: #2563eb;
+            --secondary: #f59e0b;
+            
+            /* Fundos Claros */
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            
+            /* Texto */
+            --text-main: #334155;
+            --text-dark: #0f172a;
+            
+            /* UI */
+            --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            margin: 0;
+            position: relative;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Manrope', sans-serif;
+            color: var(--text-dark);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        /* =========================================
+           2. CANVAS PARTÍCULAS (Configurado para Fundo Claro)
+           ========================================= */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Atrás de tudo */
+            background-color: var(--bg-body); /* Fundo do site */
+        }
+
+        /* =========================================
+           3. UI ELEMENTOS
+           ========================================= */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 15px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+        .navbar-brand { font-size: 1.6rem; font-weight: 800; color: var(--text-dark) !important; }
+        .nav-link { color: var(--text-main) !important; font-weight: 500; font-size: 0.95rem; margin: 0 10px; transition:0.3s; }
+        .nav-link:hover { color: var(--primary) !important; }
+
+        .btn-main {
+            background: var(--primary); color: #fff;
+            padding: 12px 30px; border-radius: 50px; border: none; font-weight: 700;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3); transition: 0.3s;
+        }
+        .btn-main:hover { transform: translateY(-3px); background: #1d4ed8; color: #fff; }
+
+        /* =========================================
+           4. CARROSSEL (Clean)
+           ========================================= */
+        .carousel-item {
+            height: 90vh;
+            min-height: 600px;
+            /* Importante: Fundo transparente para ver partículas */
+            background: transparent; 
+        }
+        .hero-container {
+            height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;
+            padding-top: 60px;
+        }
+        .hero-content {
+            background: rgba(255, 255, 255, 0.6); /* Leve fundo branco para leitura */
+            backdrop-filter: blur(5px);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+            max-width: 900px;
+        }
+        .hero-title { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.1; }
+        .hero-text { font-size: 1.2rem; margin-bottom: 30px; color: #555; }
+
+        /* =========================================
+           5. CARDS & SEÇÕES
+           ========================================= */
+        .section-padding { padding: 100px 0; }
+        
+        .card-clean {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #fff;
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow-soft);
+            transition: 0.3s;
+            height: 100%;
+        }
+        .card-clean:hover {
+            background: #fff;
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .icon-box {
+            font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;
+            background: rgba(37, 99, 235, 0.1); width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; transition: 0.3s;
+        }
+        .card-clean:hover .icon-box { background: var(--primary); color: #fff; }
+
+        /* Formulário */
+        .contact-box {
+            background: #fff; border-radius: 20px;
+            box-shadow: var(--shadow-soft); overflow: hidden;
+        }
+        .form-control, .form-select {
+            padding: 15px; border-radius: 10px; border: 1px solid #eee; background: #fdfdfd;
+        }
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); border-color: var(--primary);
+        }
+
+        /* Footer */
+        footer { background: #fff; border-top: 1px solid #eee; padding: 60px 0 20px; margin-top: 80px; }
+
+        /* Theme Switcher */
+        .theme-panel {
+            position: fixed; top: 20%; right: -250px; width: 250px;
+            background: #fff; padding: 20px; z-index: 9999;
+            transition: 0.3s; border-radius: 10px 0 0 10px;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+        }
+        .theme-panel.active { right: 0; }
+        .theme-trigger {
+            position: absolute; left: -50px; top: 0;
+            width: 50px; height: 50px; background: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; color: #fff; font-size: 1.2rem;
+            border-radius: 10px 0 0 10px;
+        }
+        .color-dot {
+            width: 30px; height: 30px; border-radius: 50%;
+            cursor: pointer; display: inline-block; margin: 3px;
+            border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particles-js"></canvas>
+
+    <div class="theme-panel" id="themePanel">
+        <div class="theme-trigger" onclick="toggleTheme()">
+            <i class="fas fa-palette"></i>
+        </div>
+        <h6>Cor Principal</h6>
+        <div id="paletteContainer"></div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-layer-group" style="color:var(--primary)"></i> Monetiza
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#processo">Como Funciona</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">Notícias</a></li>
+                    <li class="nav-item ms-3">
+                        <a href="#contato" class="btn btn-main">Vender Cota</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" id="home">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="container hero-container">
+                    <div class="hero-content" data-aos="zoom-in">
+                        <span class="badge bg-light text-dark mb-3 px-3 py-2 border">INTELIGÊNCIA EM ATIVOS</span>
+                        <h1 class="hero-title">O Futuro da Venda de <span style="color:var(--primary)">Consórcios.</span></h1>
+                        <p class="hero-text">Conectamos você ao mercado secundário. Venda sua cota ativa, cancelada ou contemplada com pagamento à vista e segurança.</p>
+                        <div class="d-flex gap-3 justify-content-center">
+                            <a href="#contato" class="btn btn-main btn-lg">Simular Valor</a>
+                            <a href="#processo" class="btn btn-outline-dark btn-lg rounded-pill px-4">Ver Processo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <span class="badge bg-warning text-dark mb-3 px-3 py-2">LIQUIDEZ IMEDIATA</span>
+                        <h1 class="hero-title">Cota Cancelada <br>tem Valor Real.</h1>
+                        <p class="hero-text">Não espere anos pelo sorteio da administradora. Antecipe o recebimento do seu dinheiro hoje mesmo com deságio justo.</p>
+                        <a href="#contato" class="btn btn-main btn-lg">Quero Vender</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon filter-invert" style="filter: invert(1);"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon filter-invert" style="filter: invert(1);"></span>
+        </button>
+    </div>
+
+    <section class="py-5 bg-white border-bottom">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-md-3" data-aos="fade-up">
+                    <h2 class="fw-bold" style="color:var(--primary)">+10k</h2>
+                    <p class="text-muted text-uppercase small fw-bold">Negócios Fechados</p>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <h2 class="fw-bold" style="color:var(--secondary)">24h</h2>
+                    <p class="text-muted text-uppercase small fw-bold">Tempo de Pagamento</p>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <h2 class="fw-bold" style="color:var(--primary)">R$ 50mi</h2>
+                    <p class="text-muted text-uppercase small fw-bold">Volume Negociado</p>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <h2 class="fw-bold" style="color:var(--secondary)">100%</h2>
+                    <p class="text-muted text-uppercase small fw-bold">Seguro e Digital</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 mb-3">O Que Compramos</h2>
+                <p class="text-muted">Soluções completas para todos os tipos de cota.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up">
+                    <div class="card-clean text-center">
+                        <div class="icon-box mx-auto"><i class="fas fa-home"></i></div>
+                        <h4>Imobiliário</h4>
+                        <p class="small text-muted mt-3">Casas, apartamentos e terrenos. Cartas contempladas ou em andamento.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-clean text-center">
+                        <div class="icon-box mx-auto"><i class="fas fa-car"></i></div>
+                        <h4>Veículos</h4>
+                        <p class="small text-muted mt-3">Carros e motos de todas as marcas. Aceitamos parcelas em atraso.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-clean text-center">
+                        <div class="icon-box mx-auto"><i class="fas fa-truck-moving"></i></div>
+                        <h4>Pesados</h4>
+                        <p class="small text-muted mt-3">Caminhões, ônibus e máquinas agrícolas. Soluções para frotas.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-clean text-center">
+                        <div class="icon-box mx-auto"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <h4>Cancelados</h4>
+                        <p class="small text-muted mt-3">Transforme cotas excluídas em dinheiro no bolso imediatamente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="processo" class="section-padding bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+                    <h5 style="color:var(--primary)" class="fw-bold text-uppercase">Como Funciona</h5>
+                    <h2 class="display-4 mb-4">Venda em 4 Passos Simples</h2>
+                    <p class="text-muted lead">Nosso processo elimina a burocracia dos cartórios. Tudo é feito de forma digital, com validação jurídica.</p>
+                    <a href="#contato" class="btn btn-main mt-3">Iniciar Agora</a>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-4">
+                        <div class="col-md-6" data-aos="zoom-in">
+                            <div class="p-4 border rounded-4 bg-light h-100">
+                                <h1 style="color:var(--secondary); opacity:0.5;">01</h1>
+                                <h4>Envie os Dados</h4>
+                                <p class="small text-muted">Preencha o formulário com o extrato da cota.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="p-4 border rounded-4 bg-light h-100">
+                                <h1 style="color:var(--secondary); opacity:0.5;">02</h1>
+                                <h4>Análise IA</h4>
+                                <p class="small text-muted">Nosso sistema precifica sua cota em minutos.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="p-4 border rounded-4 bg-light h-100">
+                                <h1 style="color:var(--secondary); opacity:0.5;">03</h1>
+                                <h4>Assinatura</h4>
+                                <p class="small text-muted">Contrato digital seguro (DocuSign).</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="p-4 border rounded-4 bg-light h-100">
+                                <h1 style="color:var(--secondary); opacity:0.5;">04</h1>
+                                <h4>Pagamento</h4>
+                                <p class="small text-muted">PIX na conta na hora da transferência.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="section-padding">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <h2>Blog & Dicas</h2>
+                <a href="#" class="text-decoration-none fw-bold" style="color:var(--primary)">Ver Todos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" class="card-img-top" style="height:200px; object-fit:cover;" alt="News">
+                        <div class="card-body p-4">
+                            <span class="badge bg-light text-dark mb-2">DICA</span>
+                            <h5 class="fw-bold">Vale a pena vender cota cancelada?</h5>
+                            <a href="#" class="text-decoration-none small fw-bold" style="color:var(--primary)">Ler Mais</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80" class="card-img-top" style="height:200px; object-fit:cover;" alt="News">
+                        <div class="card-body p-4">
+                            <span class="badge bg-light text-dark mb-2">MERCADO</span>
+                            <h5 class="fw-bold">Consórcio x Financiamento em 2026</h5>
+                            <a href="#" class="text-decoration-none small fw-bold" style="color:var(--primary)">Ler Mais</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80" class="card-img-top" style="height:200px; object-fit:cover;" alt="News">
+                        <div class="card-body p-4">
+                            <span class="badge bg-light text-dark mb-2">SEGURANÇA</span>
+                            <h5 class="fw-bold">Como evitar golpes na venda</h5>
+                            <a href="#" class="text-decoration-none small fw-bold" style="color:var(--primary)">Ler Mais</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="section-padding bg-white">
+        <div class="container">
+            <div class="contact-box">
+                <div class="row g-0">
+                    <div class="col-lg-6 p-5">
+                        <h5 style="color:var(--primary)">FALE CONOSCO</h5>
+                        <h2 class="mb-4">Receba uma Proposta</h2>
+                        <form action="processa.php" method="POST">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Nome Completo" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" placeholder="E-mail" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <input type="tel" class="form-control" id="phone" placeholder="WhatsApp" required>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <select class="form-select">
+                                        <option>Cota Cancelada</option>
+                                        <option>Ativa</option>
+                                        <option>Contemplada</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-main w-100 mt-3">ENVIAR DADOS</button>
+                        </form>
+                    </div>
+                    <div class="col-lg-6 position-relative" style="min-height: 450px;">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975778274636!2d-46.65866692383177!3d-23.56134956159141!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1705950000000!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0; position: absolute; top:0; left:0; filter: grayscale(100%);" allowfullscreen="" loading="lazy"></iframe>
+                        <div class="position-absolute bottom-0 start-0 m-4 bg-white p-3 rounded shadow-sm">
+                            <p class="mb-0 fw-bold small"><i class="fas fa-map-marker-alt me-2" style="color:var(--primary)"></i> Av. Paulista, 1000 - SP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <h3 class="fw-bold mb-3">MONETIZA</h3>
+            <div class="d-flex justify-content-center gap-3 mb-4">
+                <a href="#" class="text-dark"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#" class="text-dark"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#" class="text-dark"><i class="fab fa-linkedin fa-lg"></i></a>
+            </div>
+            <p class="small text-muted mb-0">© 2026 Monetiza Consórcios. Tecnologia e Segurança.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        AOS.init({ once: true, duration: 800 });
+
+        // 1. THEME SWITCHER
+        const palettes = [
+            { p: "#2563eb", s: "#f59e0b" }, // Blue/Gold (Default)
+            { p: "#16a34a", s: "#ca8a04" }, // Green
+            { p: "#7c3aed", s: "#db2777" }, // Purple
+            { p: "#dc2626", s: "#1f2937" }, // Red
+            { p: "#0891b2", s: "#0d9488" }, // Cyan
+            { p: "#ea580c", s: "#b91c1c" }, // Orange
+            { p: "#4f46e5", s: "#9333ea" }, // Indigo
+            { p: "#0f172a", s: "#3b82f6" }, // Slate
+            { p: "#be185d", s: "#881337" }, // Pink
+            { p: "#059669", s: "#10b981" }  // Emerald
+        ];
+
+        const container = document.getElementById('paletteContainer');
+        palettes.forEach(pal => {
+            const el = document.createElement('div');
+            el.className = 'color-dot';
+            el.style.background = `linear-gradient(45deg, ${pal.p}, ${pal.s})`;
+            el.onclick = () => {
+                document.documentElement.style.setProperty('--primary', pal.p);
+                document.documentElement.style.setProperty('--secondary', pal.s);
+            };
+            container.appendChild(el);
+        });
+
+        function toggleTheme() { document.getElementById('themePanel').classList.toggle('active'); }
+
+        // 2. MÁSCARA DE TELEFONE
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+            e.target.value = !x[2] ? x[1] : `(${x[1]}) ${x[2]}${x[3] ? '-' + x[3] : ''}`;
+        });
+
+        // 3. SCRIPT DE PARTÍCULAS (CONSTELLATION) ADAPTADO PARA FUNDO CLARO
+        const canvas = document.getElementById('particles-js');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray = [];
+        const numberOfParticles = 80;
+
+        // Mouse
+        let mouse = { x: null, y: null, radius: 150 };
+
+        window.addEventListener('mousemove', function(event) {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.directionX = (Math.random() * 2) - 1;
+                this.directionY = (Math.random() * 2) - 1;
+                this.size = (Math.random() * 2) + 1;
+                // COR ESCURA PARA APARECER NO BRANCO
+                this.color = '#334155'; // Slate 700
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+                if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+
+                // Interação Magnética Suave
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx*dx + dy*dy);
+
+                if (distance < mouse.radius) {
+                     // Aproxima do mouse suavemente
+                    this.x += dx * 0.03;
+                    this.y += dy * 0.03;
+                }
+
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function connect() {
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + 
+                                   ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        let opacityValue = 1 - (distance/20000);
+                        // LINHA ESCURA E DISCRETA
+                        ctx.strokeStyle = 'rgba(51, 65, 85,' + opacityValue * 0.15 + ')'; 
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        window.addEventListener('resize', function(){
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            init();
+        });
+
+        window.addEventListener('mouseout', function(){
+            mouse.x = undefined;
+            mouse.y = undefined;
+        });
+
+        init();
+        animate();
+    </script>
+</body>
+</html>
